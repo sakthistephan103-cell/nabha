@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>NabhaLearn — Wireframe & Demo</title>
+  <!-- Google fonts: include Punjabi/Gurmukhi supporting font -->
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;700&family=Noto+Sans+Gurmukhi:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root{ --blue:#1976d2; --green:#2e7d32; --muted:#f4f6f8; --card:#ffffff; --radius:14px }
+    *{box-sizing:border-box}
+    body{font-family:'Noto Sans', 'Noto Sans Gurmukhi', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; margin:0; background:linear-gradient(180deg,#f7fbff 0%, #fff 100%); color:#092033}
+    .app{max-width:980px; margin:18px auto; padding:18px}
+
+    header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,var(--blue),var(--green));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700}
+    h1{margin:0;font-size:18px}
+    .controls{display:flex;gap:8px;align-items:center}
+    .btn{background:var(--blue);color:#fff;padding:8px 12px;border-radius:10px;border:none;cursor:pointer}
+    .btn.secondary{background:#fff;color:var(--blue);border:1px solid #ddf}
+
+    /* card grid */
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:14px}
+    .card{background:var(--card);border-radius:12px;padding:14px;box-shadow:0 6px 18px rgba(9,32,51,0.06)}
+    .card h3{margin:0 0 8px 0;font-size:15px}
+    .card .small{font-size:13px;color:#4b6b82}
+
+    /* page layout */
+    .top-greet{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .tabs{display:flex;gap:8px;margin-top:12px}
+    .tab{padding:8px 12px;border-radius:10px;background:#f3f7fb;cursor:pointer}
+    .tab.active{background:var(--blue);color:#fff}
+
+    /* lesson view */
+    .lesson{display:flex;flex-direction:column;gap:12px}
+    .video-placeholder{height:200px;background:#eef6ff;border-radius:10px;display:flex;align-items:center;justify-content:center;color:var(--blue);font-weight:700}
+
+    /* quiz */
+    .quiz-q{padding:12px;border-radius:10px;background:#f9fbff}
+    .choices{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+    .choice{padding:10px;border-radius:10px;background:#fff;border:1px solid #e6eef9;cursor:pointer}
+    .choice.correct{border-color:var(--green);background:#f0fff1}
+    .choice.wrong{border-color:#d32f2f;background:#fff3f3}
+
+    /* doubt corner */
+    .doubt-list{margin-top:10px;display:flex;flex-direction:column;gap:8px}
+    .doubt{padding:10px;border-radius:10px;background:#fff;border:1px solid #eef2f6}
+
+    footer{margin-top:18px;text-align:center;color:#6b7c8f;font-size:13px}
+
+    /* small screens */
+    @media (max-width:480px){.top-greet{flex-direction:column;align-items:flex-start}}
+
+    /* simple modal */
+    .modal{position:fixed;inset:0;background:rgba(4,16,30,0.4);display:flex;align-items:center;justify-content:center;padding:18px;}
+    .modal .card{max-width:520px;width:100%}
+  </style>
+</head>
+<body>
+  <div class="app" id="app">
+    <header>
+      <div class="brand">
+        <div class="logo">NL</div>
+        <div>
+          <h1>NabhaLearn</h1>
+          <div style="font-size:12px;color:#4b6b82">Digital Learning for Rural Students</div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <select id="lang" onchange="setLang(this.value)">
+          <option value="en">English</option>
+          <option value="pa">Punjabi</option>
+        </select>
+        <button class="btn" onclick="openLogin()">Login / Signup</button>
+      </div>
+    </header>
+
+    <main>
+      <!-- simple SPA views -->
+      <div id="view-dashboard">
+        <section class="top-greet card" style="display:flex;flex-direction:column;">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+            <div>
+              <div style="font-size:13px;color:#4b6b82">Welcome back</div>
+              <div style="font-weight:700;font-size:18px">Welcome, <span id="user-name">Guest</span> <small style="font-weight:400;color:#6b7c8f">(Class 8)</small></div>
+            </div>
+            <div style="display:flex;gap:8px">
+              <button class="btn" onclick="goTo('courses')">My Classes</button>
+              <button class="btn secondary" onclick="toggleRole()">Teacher / Parent</button>
+            </div>
+          </div>
+
+          <div class="grid" style="margin-top:12px">
+            <div class="card">
+              <h3>📘 My Classes</h3>
+              <div class="small">Class 6 • Class 7 • Class 8</div>
+            </div>
+
+            <div class="card">
+              <h3>🎥 Video Lessons</h3>
+              <div class="small">Quick access to recorded lessons</div>
+            </div>
+
+            <div class="card">
+              <h3>📖 E-Books & Notes</h3>
+              <div class="small">PDFs & downloadable material</div>
+            </div>
+
+            <div class="card">
+              <h3>📝 Quizzes & Games</h3>
+              <div class="small">Daily practice & leaderboards</div>
+            </div>
+
+            <div class="card">
+              <h3>💡 Ask a Doubt</h3>
+              <div class="small">Post your question for teachers</div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Courses page -->
+      <div id="view-courses" style="display:none">
+        <div style="display:flex;align-items:center;justify-content:space-between">
+          <h2>Courses — <span id="selected-class">Class 8</span></h2>
+          <button class="btn" onclick="goTo('dashboard')">Back</button>
+        </div>
+
+        <div class="tabs" id="subject-tabs">
+          <div class="tab active" data-sub="Maths" onclick="selectSubject(event)">Maths</div>
+          <div class="tab" data-sub="Science" onclick="selectSubject(event)">Science</div>
+          <div class="tab" data-sub="English" onclick="selectSubject(event)">English</div>
+          <div class="tab" data-sub="Punjabi" onclick="selectSubject(event)">Punjabi</div>
+          <div class="tab" data-sub="Social" onclick="selectSubject(event)">Social Science</div>
+        </div>
+
+        <div class="grid" style="margin-top:12px">
+          <!-- subject cards -->
+          <div class="card">
+            <h3>🎬 Video lessons</h3>
+            <div class="small">Short recorded lectures</div>
+            <button class="btn" style="margin-top:8px" onclick="openLesson('Fractions - Class 8 Maths')">Open Sample Lesson</button>
+          </div>
+
+          <div class="card">
+            <h3>📄 Text / Notes</h3>
+            <div class="small">Downloadable notes & PDFs</div>
+            <button class="btn secondary" style="margin-top:8px" onclick="alert('Open E-Book list (demo)')">Open</button>
+          </div>
+
+          <div class="card">
+            <h3>🏆 Quiz</h3>
+            <div class="small">Short quiz after each lesson</div>
+            <button class="btn" style="margin-top:8px" onclick="openQuiz()">Take Quiz</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lesson page -->
+      <div id="view-lesson" style="display:none">
+        <div style="display:flex;align-items:center;justify-content:space-between">
+          <h2 id="lesson-title">Lesson</h2>
+          <div>
+            <button class="btn secondary" onclick="downloadLesson()">📥 Download</button>
+            <button class="btn" onclick="goTo('courses')">Back</button>
+          </div>
+        </div>
+
+        <div class="card lesson" style="margin-top:12px">
+          <div id="lesson-media" class="video-placeholder">VIDEO / TEXT</div>
+
+          <div style="display:flex;gap:8px;justify-content:flex-end">
+            <button class="btn" onclick="openQuiz()">Take Quiz</button>
+            <button class="btn secondary" onclick="openDoubtModal()">Ask a Doubt</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quiz page -->
+      <div id="view-quiz" style="display:none">
+        <div style="display:flex;align-items:center;justify-content:space-between">
+          <h2>Quiz — Sample</h2>
+          <button class="btn" onclick="goTo('courses')">Back</button>
+        </div>
+
+        <div id="quiz-area" class="card" style="margin-top:12px">
+          <div id="quiz-content"></div>
+          <div style="margin-top:12px;text-align:right"><button class="btn" onclick="restartQuiz()">Restart</button></div>
+        </div>
+      </div>
+
+      <!-- Doubt Corner -->
+      <div id="view-doubts" style="display:none">
+        <div style="display:flex;align-items:center;justify-content:space-between">
+          <h2>Doubt Corner</h2>
+          <button class="btn" onclick="goTo('dashboard')">Back</button>
+        </div>
+
+        <div class="card" style="margin-top:12px">
+          <div>
+            <label>Ask a question (text or paste voice url)</label>
+            <textarea id="doubt-text" rows="3" style="width:100%;margin-top:6px;padding:8px;border-radius:8px;border:1px solid #e6eef9"></textarea>
+            <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:8px">
+              <button class="btn" onclick="postDoubt()">Post</button>
+            </div>
+          </div>
+
+          <div class="doubt-list" id="doubts-list"></div>
+        </div>
+      </div>
+
+      <!-- Teacher / Parent dashboard (toggle simple view) -->
+      <div id="view-role" style="display:none">
+        <div style="display:flex;align-items:center;justify-content:space-between">
+          <h2 id="role-title">Teacher / Parent</h2>
+          <button class="btn" onclick="goTo('dashboard')">Back</button>
+        </div>
+
+        <div class="grid" style="margin-top:12px">
+          <div class="card">
+            <h3>Upload Lessons & Quizzes</h3>
+            <div class="small">(Teacher) Upload video and create quizzes</div>
+            <button class="btn" style="margin-top:8px" onclick="alert('Upload flow (demo)')">Upload</button>
+          </div>
+
+          <div class="card">
+            <h3>Track Student Performance</h3>
+            <div class="small">(Teacher) View progress</div>
+            <button class="btn secondary" style="margin-top:8px" onclick="alert('Performance panel (demo)')">Open</button>
+          </div>
+
+          <div class="card">
+            <h3>Parent Notifications</h3>
+            <div class="small">(Parent) Get SMS/Notifications</div>
+            <button class="btn" style="margin-top:8px" onclick="alert('Notification demo')">Send</button>
+          </div>
+        </div>
+      </div>
+
+    </main>
+
+    <footer>Design style: Blue + White + Green · Card-based UI · Supports Punjabi & English</footer>
+  </div>
+
+  <!-- Login Modal (simulated OTP) -->
+  <div id="modal-login" class="modal" style="display:none">
+    <div class="card">
+      <h3>Login / Signup</h3>
+      <div style="margin-top:6px">
+        <label>Mobile Number</label>
+        <input id="mobile" placeholder="Enter mobile" style="width:100%;padding:8px;margin-top:6px;border-radius:8px;border:1px solid #e6eef9">
+        <div style="display:flex;gap:8px;margin-top:8px;justify-content:flex-end">
+          <button class="btn secondary" onclick="closeLogin()">Cancel</button>
+          <button class="btn" onclick="sendOtp()">Send OTP</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Doubt modal -->
+  <div id="modal-doubt" class="modal" style="display:none">
+    <div class="card">
+      <h3>Ask a Doubt</h3>
+      <textarea id="modal-doubt-text" rows="4" style="width:100%;margin-top:6px;padding:8px;border-radius:8px;border:1px solid #e6eef9"></textarea>
+      <div style="display:flex;gap:8px;margin-top:8px;justify-content:flex-end">
+        <button class="btn secondary" onclick="closeDoubtModal()">Cancel</button>
+        <button class="btn" onclick="postDoubtFromModal()">Post</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Simple SPA state
+    let state = {view:'dashboard', user:null, role:'student', doubts:[], quizIndex:0, quizScore:0}
+
+    function goTo(view){
+      state.view=view;
+      document.querySelectorAll('[id^="view-"]').forEach(el=>el.style.display='none');
+      const el = document.getElementById('view-' + view);
+      if(el) el.style.display='block';
+      if(view==='dashboard') document.getElementById('user-name').innerText = state.user ? state.user.name : 'Guest';
+      if(view==='doubts') renderDoubts();
+      if(view==='quiz') startQuiz();
+    }
+
+    function openLogin(){ document.getElementById('modal-login').style.display='flex' }
+    function closeLogin(){ document.getElementById('modal-login').style.display='none' }
+    function sendOtp(){
+      const mobile = document.getElementById('mobile').value || '9xxxxxxxxx';
+      closeLogin();
+      // simulate user
+      state.user = {name:'Aman', class:'8', mobile};
+      document.getElementById('user-name').innerText = state.user.name + ' ';
+      alert('OTP sent (demo). Logged in as Aman (Class 8)');
+    }
+
+    function setLang(l){
+      // (Demo) we only change placeholder texts — real app would load localized strings
+      if(l==='pa') alert('Punjabi selected (demo)');
+    }
+
+    function selectSubject(evt){
+      document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+      evt.currentTarget.classList.add('active');
+    }
+
+    function openLesson(title){
+      document.getElementById('lesson-title').innerText = title;
+      document.getElementById('lesson-media').innerText = title + ' — Video Placeholder';
+      goTo('lesson');
+    }
+
+    function downloadLesson(){ alert('Downloading lesson for offline use (demo)') }
+
+    function openQuiz(){
+      prepareQuiz();
+      goTo('quiz');
+    }
+
+    // Simple quiz dataset
+    let quiz = [
+      {q:'What is 1/2 + 1/4?', choices:['1/4','3/4','1','2'], a:1},
+      {q:'A triangle has how many sides?', choices:['2','3','4','5'], a:1},
+      {q:'Is 10 > 5?', choices:['True','False'], a:0}
+    ];
+
+    function prepareQuiz(){ state.quizIndex=0; state.quizScore=0; renderQuizQuestion() }
+    function renderQuizQuestion(){
+      const area = document.getElementById('quiz-content');
+      const q = quiz[state.quizIndex];
+      area.innerHTML = `<div class="quiz-q"><strong>Q${state.quizIndex+1}.</strong> ${q.q}</div>`;
+      const choices = document.createElement('div'); choices.className='choices';
+      q.choices.forEach((c,i)=>{
+        const btn = document.createElement('div'); btn.className='choice'; btn.innerText = c;
+        btn.onclick = ()=>answerChoice(i, btn);
+        choices.appendChild(btn);
+      });
+      area.appendChild(choices);
+    }
+    function answerChoice(i, btn){
+      const q = quiz[state.quizIndex];
+      const all = btn.parentNode.querySelectorAll('.choice');
+      all.forEach(x=>x.style.pointerEvents='none');
+      if(i===q.a){ btn.classList.add('correct'); state.quizScore++; }
+      else{ btn.classList.add('wrong'); all[q.a].classList.add('correct'); }
+      // instant feedback then next
+      setTimeout(()=>{
+        state.quizIndex++;
+        if(state.quizIndex < quiz.length) renderQuizQuestion();
+        else showQuizResult();
+      },800);
+    }
+    function showQuizResult(){
+      document.getElementById('quiz-content').innerHTML = `<div style="padding:12px"><h3>Result</h3><p>Your score: ${state.quizScore} / ${quiz.length}</p><p>Stars: ${'⭐'.repeat(state.quizScore)}</p></div>`;
+    }
+    function restartQuiz(){ prepareQuiz(); }
+
+    // Doubt corner
+    function openDoubtModal(){ document.getElementById('modal-doubt').style.display='flex' }
+    function closeDoubtModal(){ document.getElementById('modal-doubt').style.display='none' }
+    function postDoubt(){ goTo('doubts'); openDoubtModal(); }
+    function postDoubtFromModal(){
+      const text = document.getElementById('modal-doubt-text').value || document.getElementById('doubt-text').value || 'No text';
+      state.doubts.unshift({id:Date.now(), text, author:state.user?state.user.name:'Guest', replies:[]});
+      document.getElementById('modal-doubt-text').value='';
+      closeDoubtModal();
+      goTo('doubts');
+      renderDoubts();
+    }
+    function renderDoubts(){
+      const list = document.getElementById('doubts-list'); list.innerHTML='';
+      state.doubts.forEach(d=>{
+        const div = document.createElement('div'); div.className='doubt';
+        div.innerHTML = `<div style="display:flex;justify-content:space-between"><strong>${d.author}</strong><small>${new Date(d.id).toLocaleString()}</small></div><div style="margin-top:6px">${escapeHtml(d.text)}</div><div style="margin-top:8px;text-align:right"><button class='btn secondary' onclick='replyDoubt(${d.id})'>Reply</button></div>`;
+        list.appendChild(div);
+      });
+    }
+    function replyDoubt(id){ const answer = prompt('Write reply (teacher/peer)'); if(answer){ const item = state.doubts.find(x=>x.id===id); if(item) item.replies.push({by:'Teacher',txt:answer}); alert('Reply posted (demo)') } }
+
+    function escapeHtml(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;') }
+
+    // Role toggle
+    function toggleRole(){ state.role = state.role==='student' ? 'teacher' : 'student'; document.getElementById('role-title').innerText = state.role==='teacher'? 'Teacher Dashboard' : 'Parent Dashboard'; goTo('role') }
+
+    // init
+    goTo('dashboard');
+
+  </script>
+</body>
+</html>
